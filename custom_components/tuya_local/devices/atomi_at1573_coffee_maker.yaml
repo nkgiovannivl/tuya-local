@@ -1,0 +1,97 @@
+name: Coffee maker
+products:
+  - id: 2dohuaomlogtnvbv
+    manufacturer: Atomi
+    model: AT1573
+
+entities:
+  - entity: switch
+    name: Power
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+
+  - entity: select
+    name: Work state
+    dps:
+      - id: 2
+        type: string
+        name: option
+        mapping:
+          - dps_val: status1
+            value: Sin_Uso
+          - dps_val: status2
+            value: Preparando
+          - dps_val: status3
+            value: Calentando
+          - dps_val: status4
+            value: Status4
+          - dps_val: status5
+            value: Finalizado
+
+  - entity: select
+    name: Material
+    category: config
+    dps:
+      - id: 3
+        type: string
+        name: option
+        mapping:
+          - dps_val: material1
+            value: Grano
+          - dps_val: material2
+            value: Molido
+
+  - entity: select
+    name: Concentration
+    category: config
+    dps:
+      - id: 4
+        type: string
+        name: option
+        mapping:
+          - dps_val: concentration1
+            value: Suave
+          - dps_val: concentration2
+            value: Medio
+          - dps_val: concentration3
+            value: Fuerte
+
+  - entity: sensor
+    name: Raw DP 006
+    category: diagnostic
+    dps:
+      - id: 6
+        type: integer
+        name: sensor
+
+  - entity: sensor
+    name: Carafe
+    dps:
+      - id: 101
+        type: integer
+        name: sensor
+
+  - entity: sensor
+    name: Cup number
+    dps:
+      - id: 102
+        type: string
+        name: sensor
+
+  - entity: sensor
+    name: Countdown left
+    dps:
+      - id: 104
+        type: integer
+        name: sensor
+
+  - entity: binary_sensor
+    name: No water warning
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 105
+        type: boolean
+        name: sensor
